@@ -9,6 +9,9 @@ const REPO = 'https://github.com/Wuyeh/agent-flaky-failure-detection'
 const TABS = ['Overview', 'Can a verdict be trusted?', 'What goes wrong?', 'All 963 runs'] as const
 type Tab = (typeof TABS)[number]
 
+const PRELIMINARY = review.status === 'preliminary'
+const Prelim = () => (PRELIMINARY ? <span className="badge" title={review.status_note}>preliminary</span> : null)
+
 const VERDICT_COLOR: Record<Verdict, string> = { flaky: 'var(--series-1)', deterministic: 'var(--series-2)', unsure: 'var(--neutral)' }
 
 function ConditionPicker({ value, onChange }: { value: Condition; onChange: (c: Condition) => void }) {
@@ -43,7 +46,7 @@ function Overview() {
         </div>
         <div className="tile">
           <div className="big">{pct(review.share_valid.correct_runs[0])}</div>
-          <div className="label">of correct verdicts rest on fully valid evidence</div>
+          <div className="label">of correct verdicts rest on fully valid evidence <Prelim /></div>
           <div className="note">Blind manual review of {review.n_runs} runs: {review.evidence_level_by_correct.correct.VALID} of {review.n.correct_runs} correct runs. Most correct verdicts are only partly supported by what the agent cites.</div>
         </div>
       </div>
@@ -117,11 +120,12 @@ function Trust() {
   return (
     <>
       <div className="card">
-        <h2>Is the evidence behind a verdict valid?</h2>
+        <h2>Is the evidence behind a verdict valid? <Prelim /></h2>
         <p className="sub">
           Blind manual review of all {review.n_runs} runs of the base condition. The reviewer checked every cited commit, file and number against the repository without knowing the label.
           Only {pct(review.share_valid.correct_runs[0])} of the correct verdicts (95% interval {pct(review.share_valid.correct_runs[1])} to {pct(review.share_valid.correct_runs[2])}) are fully supported.
           Of the {review.pipelines_correct_in_all_3_runs} pipelines the agent got right in all three runs, {review.of_those_without_any_valid_run} never had a fully valid run.
+          {PRELIMINARY && ' ' + review.status_note}
         </p>
         <StackedBars rows={[
           { label: `Correct verdicts (${review.n.correct_runs})`, parts: parts(lv.correct) },
@@ -139,7 +143,7 @@ function Trust() {
         <div className="card">
           <h2>Agreement across three repeats</h2>
           <p className="sub">Each pipeline was investigated three times per condition with identical input.</p>
-          <table>
+          <table className="wrap">
             <tbody>
               <tr><td>Pipelines with the same verdict in all 3 runs</td><td className="num">{pct(r.unanimous_rate_all.point)}</td></tr>
               <tr><td>… among flaky pipelines</td><td className="num">{pct(r.unanimous_rate_flaky.point)}</td></tr>
@@ -170,10 +174,11 @@ function Errors() {
   return (
     <>
       <div className="card">
-        <h2>Reasoning problems found in the manual review</h2>
+        <h2>Reasoning problems found in the manual review <Prelim /></h2>
         <p className="sub">
           Share of runs in which the reviewer coded each problem (several can apply to one run), base condition. Most problems are about as common in correct runs as in wrong ones,
           so a correct verdict does not mean a sound investigation.
+          {PRELIMINARY && ' ' + review.status_note}
         </p>
         <Legend items={[{ name: `Wrong or unsure runs (${review.n.wrong_or_unsure_runs})`, color: 'var(--series-2)' }, { name: `Correct runs (${review.n.correct_runs})`, color: 'var(--series-1)' }]} />
         <GroupedBars
@@ -195,7 +200,7 @@ function Errors() {
         </p>
         <div className="controls"><ConditionPicker value={cond} onChange={setCond} /></div>
         <div className="tablewrap">
-          <table>
+          <table className="wrap">
             <thead>
               <tr><th>Outcome</th><th className="num">Runs</th><th className="num">Median tool calls</th><th className="num">Mean confidence</th><th className="num">Names a culprit commit</th></tr>
             </thead>
@@ -278,7 +283,7 @@ function Runs() {
         <input type="search" placeholder="Pipeline id or commit" value={q} onChange={(e) => reset(setQ)(e.target.value)} aria-label="Search pipeline id or commit" />
       </div>
       <Legend items={[{ name: 'Flaky', color: VERDICT_COLOR.flaky }, { name: 'Deterministic', color: VERDICT_COLOR.deterministic }, { name: 'Unsure', color: VERDICT_COLOR.unsure }]} />
-      <div className="tablewrap">
+      <div className="tablewrap runs-table">
         <table>
           <thead>
             <tr><th>Pipeline</th><th>Tested commit</th><th>Condition</th><th className="num">Run</th><th>Verdict</th><th className="num">Confidence</th><th className="num">Tool calls</th><th>Named culprit</th><th>All 9 runs</th></tr>
@@ -304,6 +309,25 @@ function Runs() {
           </tbody>
         </table>
       </div>
+      <ul className="runlist">
+        {rows.slice(p * PAGE, p * PAGE + PAGE).map((r) => (
+          <li key={`${r.pipeline}-${r.condition}-${r.repeat}`}>
+            <div className="top">
+              <a className="mono" href={`https://ci.chromium.org/b/${r.pipeline}`} target="_blank" rel="noreferrer">{r.pipeline}</a>
+              <span className="pill" style={{ ['--dot' as string]: VERDICT_COLOR[r.verdict] }}>{r.verdict}</span>
+            </div>
+            <div className="meta">
+              <span>{CONDITION_INFO[r.condition].name}, run {r.repeat}</span>
+              <span>confidence <b>{fmt(r.confidence)}</b></span>
+              <span><b>{r.tools}</b> tool calls</span>
+              {r.culprit && <span>culprit <a className="mono" href={`https://chromium.googlesource.com/chromium/src/+/${r.culprit}`} target="_blank" rel="noreferrer">{r.culprit.slice(0, 10)}</a></span>}
+              <div className="stability" aria-label="Verdicts of all 9 runs of this pipeline">
+                {(byPipeline.get(r.pipeline) ?? []).map((x) => <i key={`${x.condition}${x.repeat}`} style={{ background: VERDICT_COLOR[x.verdict] }} />)}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
       <div className="pager">
         <button disabled={p === 0} onClick={() => setPage(p - 1)}>Previous</button>
         <span>{rows.length} runs, page {p + 1} of {pages}</span>

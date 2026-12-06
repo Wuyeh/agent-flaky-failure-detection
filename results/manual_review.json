@@ -1,4 +1,6 @@
 {
+ "status": "preliminary",
+ "status_note": "The manual review is being re-checked and is not final; these numbers can still change.",
  "description": "Blind manual review of the evidence behind all 321 runs of the base condition (107 pipelines x 3 repeats). The reviewer saw the agent output and the repository, but neither the label nor whether the verdict was correct. Each run was rated VALID (the cited evidence exists and supports the verdict), PARTIAL or INVALID, and coded with the reasoning problems observed. Shares are [point, 2.5 %, 97.5 %] from a bootstrap over pipelines.",
  "n_runs": 321,
  "n_by_outcome": {

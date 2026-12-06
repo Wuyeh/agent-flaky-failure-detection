@@ -50,6 +50,8 @@ interface Summary {
 }
 type RfFile = Record<'RF' | Condition, Record<string, Triple>>
 interface Review {
+  status?: string
+  status_note?: string
   n_runs: number
   n: { correct_runs: number; wrong_or_unsure_runs: number; definitely_wrong_runs: number }
   evidence_level_by_correct: Record<'correct' | 'wrong_or_unsure', Record<'VALID' | 'PARTIAL' | 'INVALID', number>>

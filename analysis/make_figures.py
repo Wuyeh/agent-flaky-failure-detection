@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 R = lambda f: json.load(open(os.path.join(ROOT, 'results', f)))
 rf, review, summary = R('rf_baseline.json'), R('manual_review.json'), R('summary.json')
+PRELIM = ' Preliminary: the review is being re-checked.' if review.get('status') == 'preliminary' else ''
 OUT = os.path.join(ROOT, 'results', 'figures'); os.makedirs(OUT, exist_ok=True)
 
 INK, MUTED, GRID = '#191919', '#666666', '#ececea'
@@ -66,6 +67,7 @@ ax.legend(frameon=False, loc='lower right', fontsize=9.5)
 ax.set_title('Reasoning problems are about as common in correct runs as in wrong ones', loc='left', fontsize=12, fontweight='bold', pad=22, x=-0.52)
 ax.text(-0.52, 1.035, f'Share of runs in which the reviewer coded each problem. Blind manual review of {review["n_runs"]} runs, base condition; several problems can apply to one run.',
         transform=ax.transAxes, fontsize=8.5, color=MUTED)
+ax.text(1.0, -0.115, PRELIM.strip(), transform=ax.transAxes, ha='right', fontsize=8.5, color=MUTED)
 fig.savefig(os.path.join(OUT, 'fig2_error_causes.png')); plt.close(fig)
 
 # ---- Figure 3: evidence validity of correct vs. wrong verdicts
@@ -85,5 +87,6 @@ v = review['share_valid']['correct_runs']
 ax.set_title(f'Only {v[0]:.0%} of the correct verdicts rest on fully valid evidence', loc='left', fontsize=12, fontweight='bold', pad=22, x=-0.2)
 ax.text(-0.2, 1.06, f'Evidence rating in the blind manual review ({review["n_runs"]} runs, base condition). 95 % interval for the valid share of correct verdicts: {v[1]:.0%} to {v[2]:.0%}.',
         transform=ax.transAxes, fontsize=8.5, color=MUTED)
+ax.text(1.0, -0.2, PRELIM.strip(), transform=ax.transAxes, ha='right', fontsize=8.5, color=MUTED)
 fig.savefig(os.path.join(OUT, 'fig3_evidence_validity.png')); plt.close(fig)
 print('wrote', sorted(os.listdir(OUT)))

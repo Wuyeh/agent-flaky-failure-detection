@@ -4,11 +4,15 @@
 
 **[Browse the results](https://wuyeh.github.io/agent-flaky-failure-detection/)** · 963 agent runs on 107 Chromium pipeline failures
 
+[![Results browser: headline numbers and the comparison of the three conditions with the baseline](docs/results-browser.png)](https://wuyeh.github.io/agent-flaky-failure-detection/)
+
 ## Three findings
 
 1. **Better than the baseline, but most real defects are missed.** The agent reaches an MCC of 0.38 (95% interval 0.16 to 0.60), against 0.14 for the random-forest system it is compared with. Its accuracy of 0.84 is no higher than always answering "flaky" (0.83), and it recognises only 41% of the deterministic failures.
-2. **A correct verdict is rarely backed by valid evidence.** In a blind manual review of 321 runs, only 16% of the correct verdicts (43 of 270; 95% interval 11% to 22%) rest on evidence that fully holds up. Of the 86 pipelines the agent got right in all three runs, 60 never had a fully valid run.
-3. **Changing the input does not change the result.** Removing the test-history features or prescribing a step-by-step investigation procedure makes no significant difference (accuracy changes of −0.01, intervals include 0). Reasoning problems are about as common in correct runs as in wrong ones.
+2. **A correct verdict is rarely backed by valid evidence** (preliminary). In a blind manual review of 321 runs, only 16% of the correct verdicts (43 of 270; 95% interval 11% to 22%) rest on evidence that fully holds up. Of the 86 pipelines the agent got right in all three runs, 60 never had a fully valid run.
+3. **Changing the input does not change the result.** Removing the test-history features or prescribing a step-by-step investigation procedure makes no significant difference (accuracy changes of −0.01, intervals include 0). In the manual review, reasoning problems are about as common in correct runs as in wrong ones (preliminary).
+
+The numbers from the manual review are preliminary: the review is being re-checked and is not final. The numbers from the 963 runs are final.
 
 ![Three conditions and the baseline](results/figures/fig1_conditions.png)
 
