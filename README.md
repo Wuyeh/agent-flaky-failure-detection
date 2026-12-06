@@ -51,7 +51,7 @@ Result: 0 isolation violations in 963 runs.
 | [`configs/`](configs) | `frozen_config.yaml`: every setting of the experiment. `prompts/`: the frozen prompt template, the structured appendix, the evidence standard and the feature dictionary |
 | [`results/`](results) | Aggregated metrics (`summary.json`, `rf_baseline.json`, `manual_review.json`), the structured output of every run (`agent_runs.csv`) and the figures |
 | [`analysis/`](analysis) | `analyze.py` (metrics and bootstrap), `compare_rf.py` (baseline comparison), `make_figures.py` |
-| [`web/`](web) | The results browser (React and TypeScript, built with Vite, deployed to GitHub Pages by a GitHub Action) |
+| [`web/`](web) | The results browser (React and TypeScript, built with Vite, published to GitHub Pages by a GitHub Action) |
 | [`docs/DATA.md`](docs/DATA.md) | Which data is included, which is not, and where it comes from |
 
 ## Run it
