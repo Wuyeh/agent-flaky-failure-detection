@@ -1,0 +1,33 @@
+Within the permitted budget, attempt these steps in order:
+
+1. Locate the failing tests and their relevant code under test.
+
+2. Inspect potentially relevant changes in the tested commit and
+permitted history; read informative diffs and check relevant test
+expectations.
+
+3. Examine evidence supporting flaky and deterministic, and consider the
+main competing explanation.
+
+4. Before concluding, verify that the cited evidence applies to the
+current test, environment, and failure, and consider whether other
+failing tests change the pipeline-level judgment.
+
+Explain unfinished steps in limitations.
+
+When evaluating evidence, remember:
+
+-   Test-history numbers, recent changes, and test-expectation markings
+      can provide clues, but individually may not explain the current
+      failure.
+
+-   Not finding a relevant change does not prove flaky.
+
+-   Finding a commit nearby in time or location does not prove that it
+      caused this failure.
+
+-   Flakiness in one failing test does not rule out deterministic
+      failure in another.
+
+These steps do not require finding a culprit and do not permit access
+beyond the time boundary. Keep the output format unchanged.

@@ -1,0 +1,10 @@
+work/
+runs/
+runs_old_*/
+data/
+results_*.zip
+__pycache__/
+*.pyc
+node_modules/
+web/dist/
+.DS_Store

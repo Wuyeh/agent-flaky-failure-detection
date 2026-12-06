@@ -1,0 +1,33 @@
+Material that may support deterministic:
+
+-   A change in the tested commit or the current build's blamelist that
+      directly concerns the failing test or its code under test, with an
+      explanation of how the change could cause the failure.
+
+-   An error in the test or code under test that must be triggered under
+      the specified environment, such as an assertion inconsistent with
+      the implementation or a reference to a nonexistent file or
+      interface.
+
+-   Rerun context available before the decision time: continued failure
+      after reruns suggests possible reproducibility, although
+      persistent environmental or timing problems can produce the same
+      pattern.
+
+Material that may support flaky:
+
+-   Timing, race, timeout, shared-state, external-dependency, or
+      resource-contention patterns relevant to the failing test.
+
+-   TestExpectations or an equivalent configuration in the tested commit
+      already marks the test as unstable, and the marking applies to the
+      current platform and environment.
+
+-   Test-history features indicate prior intermittent failures. These
+      are base-rate clues whose support is limited when used alone.
+
+-   Input evidence relates the failure to a particular environment, job,
+      or resource condition.
+
+For any such material, explain its connection to the current test,
+environment, and failure, and the extent of support it provides.

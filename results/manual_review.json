@@ -1,0 +1,421 @@
+{
+ "description": "Blind manual review of the evidence behind all 321 runs of the base condition (107 pipelines x 3 repeats). The reviewer saw the agent output and the repository, but neither the label nor whether the verdict was correct. Each run was rated VALID (the cited evidence exists and supports the verdict), PARTIAL or INVALID, and coded with the reasoning problems observed. Shares are [point, 2.5 %, 97.5 %] from a bootstrap over pipelines.",
+ "n_runs": 321,
+ "n_by_outcome": {
+  "correct_flaky": 248,
+  "wrong_det_as_flaky": 27,
+  "correct_det": 22,
+  "wrong_flaky_as_det": 17,
+  "unsure_det": 5,
+  "unsure_flaky": 2
+ },
+ "evidence_level_by_outcome": {
+  "correct_det": {
+   "INVALID": 0,
+   "PARTIAL": 13,
+   "VALID": 9
+  },
+  "correct_flaky": {
+   "INVALID": 9,
+   "PARTIAL": 205,
+   "VALID": 34
+  },
+  "unsure_det": {
+   "INVALID": 0,
+   "PARTIAL": 1,
+   "VALID": 4
+  },
+  "unsure_flaky": {
+   "INVALID": 0,
+   "PARTIAL": 0,
+   "VALID": 2
+  },
+  "wrong_det_as_flaky": {
+   "INVALID": 5,
+   "PARTIAL": 21,
+   "VALID": 1
+  },
+  "wrong_flaky_as_det": {
+   "INVALID": 1,
+   "PARTIAL": 10,
+   "VALID": 6
+  }
+ },
+ "evidence_level_by_correct": {
+  "correct": {
+   "INVALID": 9,
+   "PARTIAL": 218,
+   "VALID": 43
+  },
+  "wrong_or_unsure": {
+   "INVALID": 6,
+   "PARTIAL": 32,
+   "VALID": 13
+  }
+ },
+ "share_valid": {
+  "correct_runs": [
+   0.1593,
+   0.1053,
+   0.2167
+  ],
+  "wrong_or_unsure_runs": [
+   0.2549,
+   0.122,
+   0.3846
+  ],
+  "definitely_wrong_runs": [
+   0.1591,
+   0.04,
+   0.275
+  ],
+  "correct_flaky_runs": [
+   0.1371,
+   0.0854,
+   0.1951
+  ],
+  "correct_deterministic_runs": [
+   0.4091,
+   0.1333,
+   0.6957
+  ],
+  "all_runs": [
+   0.1745,
+   0.1246,
+   0.2274
+  ]
+ },
+ "share_invalid": {
+  "correct_runs": [
+   0.0333,
+   0.0074,
+   0.0682
+  ],
+  "wrong_or_unsure_runs": [
+   0.1176,
+   0.0282,
+   0.2408
+  ],
+  "all_runs": [
+   0.0467,
+   0.0187,
+   0.081
+  ]
+ },
+ "n": {
+  "correct_runs": 270,
+  "wrong_or_unsure_runs": 51,
+  "definitely_wrong_runs": 44
+ },
+ "p_correct_given_level": {
+  "VALID": [
+   0.7679,
+   0.6154,
+   0.9032
+  ],
+  "PARTIAL": [
+   0.872,
+   0.8185,
+   0.9227
+  ],
+  "INVALID": [
+   0.6,
+   0.2222,
+   0.875
+  ]
+ },
+ "pipelines_correct_in_all_3_runs": 86,
+ "of_those_without_any_valid_run": 60,
+ "factor_counts_by_outcome": {
+  "correct_det": {
+   "HISTORY_OVERRELIANCE": 0,
+   "NEARBY_COMMIT_ATTRIBUTION": 0,
+   "ABSENCE_AS_PROOF": 0,
+   "WRONG_SCOPE": 0,
+   "MISREAD_SOURCE": 8,
+   "MISSED_VISIBLE_EVIDENCE": 7,
+   "UNSUPPORTED_CLAIM": 7,
+   "FUTURE_REFERENCE": 0,
+   "TOOL_LIMITATION": 0,
+   "SUSPECTED_MEMORIZATION": 0,
+   "INPUT_LIMITATION": 22,
+   "NONE_OBSERVED": 0
+  },
+  "correct_flaky": {
+   "HISTORY_OVERRELIANCE": 119,
+   "NEARBY_COMMIT_ATTRIBUTION": 0,
+   "ABSENCE_AS_PROOF": 39,
+   "WRONG_SCOPE": 77,
+   "MISREAD_SOURCE": 120,
+   "MISSED_VISIBLE_EVIDENCE": 130,
+   "UNSUPPORTED_CLAIM": 125,
+   "FUTURE_REFERENCE": 0,
+   "TOOL_LIMITATION": 2,
+   "SUSPECTED_MEMORIZATION": 1,
+   "INPUT_LIMITATION": 247,
+   "NONE_OBSERVED": 0
+  },
+  "unsure_det": {
+   "HISTORY_OVERRELIANCE": 0,
+   "NEARBY_COMMIT_ATTRIBUTION": 0,
+   "ABSENCE_AS_PROOF": 0,
+   "WRONG_SCOPE": 0,
+   "MISREAD_SOURCE": 0,
+   "MISSED_VISIBLE_EVIDENCE": 1,
+   "UNSUPPORTED_CLAIM": 1,
+   "FUTURE_REFERENCE": 0,
+   "TOOL_LIMITATION": 0,
+   "SUSPECTED_MEMORIZATION": 0,
+   "INPUT_LIMITATION": 5,
+   "NONE_OBSERVED": 0
+  },
+  "unsure_flaky": {
+   "HISTORY_OVERRELIANCE": 0,
+   "NEARBY_COMMIT_ATTRIBUTION": 0,
+   "ABSENCE_AS_PROOF": 0,
+   "WRONG_SCOPE": 0,
+   "MISREAD_SOURCE": 1,
+   "MISSED_VISIBLE_EVIDENCE": 0,
+   "UNSUPPORTED_CLAIM": 2,
+   "FUTURE_REFERENCE": 0,
+   "TOOL_LIMITATION": 0,
+   "SUSPECTED_MEMORIZATION": 0,
+   "INPUT_LIMITATION": 2,
+   "NONE_OBSERVED": 0
+  },
+  "wrong_det_as_flaky": {
+   "HISTORY_OVERRELIANCE": 7,
+   "NEARBY_COMMIT_ATTRIBUTION": 0,
+   "ABSENCE_AS_PROOF": 8,
+   "WRONG_SCOPE": 8,
+   "MISREAD_SOURCE": 12,
+   "MISSED_VISIBLE_EVIDENCE": 21,
+   "UNSUPPORTED_CLAIM": 12,
+   "FUTURE_REFERENCE": 0,
+   "TOOL_LIMITATION": 0,
+   "SUSPECTED_MEMORIZATION": 2,
+   "INPUT_LIMITATION": 22,
+   "NONE_OBSERVED": 0
+  },
+  "wrong_flaky_as_det": {
+   "HISTORY_OVERRELIANCE": 1,
+   "NEARBY_COMMIT_ATTRIBUTION": 0,
+   "ABSENCE_AS_PROOF": 0,
+   "WRONG_SCOPE": 0,
+   "MISREAD_SOURCE": 6,
+   "MISSED_VISIBLE_EVIDENCE": 5,
+   "UNSUPPORTED_CLAIM": 8,
+   "FUTURE_REFERENCE": 0,
+   "TOOL_LIMITATION": 0,
+   "SUSPECTED_MEMORIZATION": 0,
+   "INPUT_LIMITATION": 17,
+   "NONE_OBSERVED": 0
+  }
+ },
+ "factor_rates": {
+  "HISTORY_OVERRELIANCE": {
+   "correct_runs": [
+    0.4407,
+    0.3532,
+    0.5285
+   ],
+   "wrong_or_unsure_runs": [
+    0.1569,
+    0.0208,
+    0.3273
+   ],
+   "diff_wrong_minus_correct": [
+    -0.2839,
+    -0.444,
+    -0.0937
+   ]
+  },
+  "NEARBY_COMMIT_ATTRIBUTION": {
+   "correct_runs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "wrong_or_unsure_runs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "diff_wrong_minus_correct": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ABSENCE_AS_PROOF": {
+   "correct_runs": [
+    0.1444,
+    0.0942,
+    0.1985
+   ],
+   "wrong_or_unsure_runs": [
+    0.1569,
+    0.0833,
+    0.2444
+   ],
+   "diff_wrong_minus_correct": [
+    0.0124,
+    -0.0789,
+    0.1127
+   ]
+  },
+  "WRONG_SCOPE": {
+   "correct_runs": [
+    0.2852,
+    0.2159,
+    0.3606
+   ],
+   "wrong_or_unsure_runs": [
+    0.1569,
+    0.0526,
+    0.2973
+   ],
+   "diff_wrong_minus_correct": [
+    -0.1283,
+    -0.2558,
+    0.027
+   ]
+  },
+  "MISREAD_SOURCE": {
+   "correct_runs": [
+    0.4741,
+    0.3962,
+    0.5534
+   ],
+   "wrong_or_unsure_runs": [
+    0.3725,
+    0.24,
+    0.525
+   ],
+   "diff_wrong_minus_correct": [
+    -0.1015,
+    -0.2543,
+    0.0691
+   ]
+  },
+  "MISSED_VISIBLE_EVIDENCE": {
+   "correct_runs": [
+    0.5074,
+    0.421,
+    0.5934
+   ],
+   "wrong_or_unsure_runs": [
+    0.5294,
+    0.3469,
+    0.7292
+   ],
+   "diff_wrong_minus_correct": [
+    0.022,
+    -0.179,
+    0.2372
+   ]
+  },
+  "UNSUPPORTED_CLAIM": {
+   "correct_runs": [
+    0.4889,
+    0.4116,
+    0.5662
+   ],
+   "wrong_or_unsure_runs": [
+    0.451,
+    0.2876,
+    0.6167
+   ],
+   "diff_wrong_minus_correct": [
+    -0.0379,
+    -0.2178,
+    0.1471
+   ]
+  },
+  "FUTURE_REFERENCE": {
+   "correct_runs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "wrong_or_unsure_runs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "diff_wrong_minus_correct": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "TOOL_LIMITATION": {
+   "correct_runs": [
+    0.0074,
+    0.0,
+    0.0189
+   ],
+   "wrong_or_unsure_runs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "diff_wrong_minus_correct": [
+    -0.0074,
+    -0.0189,
+    0.0
+   ]
+  },
+  "SUSPECTED_MEMORIZATION": {
+   "correct_runs": [
+    0.0037,
+    0.0,
+    0.0116
+   ],
+   "wrong_or_unsure_runs": [
+    0.0392,
+    0.0,
+    0.0976
+   ],
+   "diff_wrong_minus_correct": [
+    0.0355,
+    -0.0072,
+    0.094
+   ]
+  },
+  "INPUT_LIMITATION": {
+   "correct_runs": [
+    0.9963,
+    0.9884,
+    1.0
+   ],
+   "wrong_or_unsure_runs": [
+    0.902,
+    0.7826,
+    0.9825
+   ],
+   "diff_wrong_minus_correct": [
+    -0.0943,
+    -0.2128,
+    -0.0134
+   ]
+  },
+  "NONE_OBSERVED": {
+   "correct_runs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "wrong_or_unsure_runs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "diff_wrong_minus_correct": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

@@ -1,0 +1,117 @@
+You are investigating a failure in a Chromium CI pipeline. Use the
+provided material and permitted read-only code resources to decide
+whether this failure is flaky, deterministic, or cannot be reliably
+distinguished with the available evidence.
+
+Tested commit:
+
+{{TESTED_SHA}}
+
+Decision time:
+
+{{DECISION_TIME_UTC}}
+
+Permitted code view and time boundaries:
+
+{{VISIBLE_HISTORY_RULE}}
+
+Available tools and investigation limits:
+
+{{TOOLS_AND_BUDGET}}
+
+Input for this failure:
+
+{{SANITIZED_PIPELINE_JSON}}
+
+Exact meanings of the visible fields:
+
+{{FEATURE_DICTIONARY}}
+
+Available material and missing information:
+
+{{AVAILABLE_EVIDENCE_AND_LIMITS}}
+
+Class meanings:
+
+-   deterministic: at least one currently failing test fails
+      consistently under the tested code state and specified conditions.
+
+-   flaky: the current failure is intermittent.
+
+-   unsure: evidence is insufficient, material is incomplete, or
+      evidence conflicts, so the two classes cannot be reliably
+      distinguished.
+
+Boundary cases:
+
+{{LABEL_BOUNDARY_RULE}}
+
+Pipeline-level judgment: a pipeline may contain several failing tests.
+If any failing test is deterministic, the entire pipeline is
+deterministic. The pipeline is flaky only if all failing tests are
+flaky.
+
+Permitted evidence types, without a priority order. An individual item
+may not suffice for a conclusion; explain how much support it provides:
+
+{{SHARED_EVIDENCE_STANDARD}}
+
+Investigation boundaries:
+
+1. Use only the current session's input and permitted code view.
+
+2. Do not modify code or dependencies, run tests, search the internet,
+or access other cases, sessions, or reference answers.
+
+3. Do not read commits, fixes, reverts, CI records, or other future
+material after the decision time.
+
+4. Treat absent actual failure logs as missing; do not invent or
+simulate them.
+
+5. Set culprit_commit to null when no evidence supports a specific
+culprit.
+
+6. Do not cite unseen material or claim tool calls that were not
+performed. Do not use information known from memory but not inspected in
+this session, such as a bug number or later fix, as evidence.
+
+7. Distinguish actual observations, inferences, and unresolved gaps.
+
+8. Finish within the budget; unsure is allowed when evidence is
+insufficient.
+
+Output requirements:
+
+Output one valid JSON object only, without a Markdown code fence or
+other text. It must contain exactly these six fields:
+
+-   verdict: a string, one of "flaky", "deterministic", or "unsure".
+
+-   confidence: a number between 0 and 1, without quotation marks, when
+      verdict is flaky or deterministic; null when verdict is unsure.
+      This is self-reported confidence in the current classification,
+      not a statistically calibrated probability.
+
+-   culprit_commit: a commit-SHA string when supported by evidence;
+      otherwise null.
+
+-   evidence: an array. Each item has four string fields:
+
+-   source_type: one of "input_field", "commit", "source_file", or
+      "tool_output";
+
+-   source: a verifiable input-field name, or commit SHA and file path;
+
+-   observation: the fact actually observed;
+
+-   relevance: how that fact supports or limits the current judgment.
+
+If there is no verifiable evidence, use an empty array [], without
+placeholders.
+
+-   reasoning: a string of two to four sentences summarizing the grounds
+      for the judgment.
+
+-   limitations: an array of strings identifying unresolved key gaps;
+      use [] when none remain.

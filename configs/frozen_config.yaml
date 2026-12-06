@@ -1,0 +1,41 @@
+# Frozen configuration of the full experiment. Only the agent is an LLM; input building, scheduling, isolation checks,
+# parsing and scoring are deterministic scripts. This file documents the settings; the runner hard-codes the same values.
+experiment_id: chromium-agent-full-v1
+enabled_conditions: [ONLINE_BASE, NO_TEST_HISTORY, STRUCTURED]
+repeats_per_pipeline: 3
+planned_run_slots: 963
+decision_time_definition: tested_commit_committer_time_utc   # DEVIATION: pipeline completion time is not in the data; the repository view ends at the tested commit, which is stricter
+timezone: UTC
+agent_product: Claude Code (claude -p, print mode)
+agent_cli_version: "2.1.323 (Claude Code)"
+model_identifier: claude-sonnet-5-5
+effort: high
+model_version_recording_method: model field of every assistant message in the raw trace (records.models_seen)
+sampling_parameters: not_exposed_by_product   # claude -p has no temperature/top_p flags (checked claude --help)
+model_training_cutoff: unknown
+output_schema_enforcement: false      # prompt-specified JSON only; parsed and schema-checked by the runner
+max_tool_calls_per_run: not_enforced_by_product   # prompt asks for ~60; recorded per run
+max_seconds_per_run: 2400
+auth: claude_subscription_login       # run locally with a Claude Code login, no API key
+max_concurrency: 1
+usage_limit_handling: runs pause at the subscription usage limit and resume automatically
+schedule_seed: 42
+anchor_repeat_index: 1
+history_fields_removed: [failed_count, flaky_count, consecutive_failed_ancestors]
+history_fields_lookahead_audit: "passed - values identical (629/629 rows) to the published feature matrix of the replication package, which only counts executions in the 7 days before the failure"
+history_removal_representation: omit_key_and_dictionary_entry
+rerun_context_statement: "The pipeline underwent immediate reruns before the decision time and remained recorded as failed afterward."
+required_pipeline_type: post_submit_ci   # no try/CQ jobs among the 107 (checked job names)
+visible_history_rule: tested commit and all ancestors (history since 2024-05-25); blamelist not available   # DEVIATION
+blamelist_source: unavailable
+label_boundary_rule: race/timing problems are flaky even if introduced by a commit; any deterministic failing test makes the pipeline deterministic
+shared_evidence_standard_sha256: 5eb81c632629af11b8ff3a2a5a5ab24a81b09e7e571ff8f58a9fcfb353c39599
+truncation_rule: first 25 failing tests in source order (label-independent)
+technical_retry_limit: 1
+retry_invalid_model_output: false
+retry_leakage_as_normal_run: false
+analyzed_attempt_rule: last_attempt_within_retry_limit
+bootstrap_repetitions: 10000
+bootstrap_seed: 42
+confidence_level: 0.95
+review_mode: blind_human_review   # manual evidence review is done by a human, not by scripts
